@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Solicitudes de Permiso • Admin</title>
+
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    table{width:100%;border-collapse:collapse;margin:2rem 0}
+    th,td{padding:.7rem 1rem;border-bottom:1px solid #e5e5e5;text-align:left}
+    th{background:#f5f5f5}
+    tr:hover{background:#fafafa}
+    .acciones button{margin-right:.5rem}
+    .estado{font-weight:600}
+    .pendiente{color:#c77d00}
+    .aprobado{color:#007a3d}
+    .rechazado{color:#bf0f19}
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <a href="https://www.facebook.com/eventossegaluyfantasyproducciones?locale=es_LA" class="admin-header__logo" target="_blank" aria-label="Inicio administración">
+        <img src="images/Logo.svg" alt="Logo Eventos Segalu" />
+      </a>  
+    <span class="admin-header__title">Solicitudes de Permiso</span>
+    <span class="admin-header__spacer"></span>
+    <button id="backBtn" class="admin-header__logout">Volver</button>
+  </header>
+
+  <main>
+    <table id="tablaSolicitudes">
+      <thead>
+        <tr>
+          <th>Fecha evento</th>
+          <th>Cliente</th>
+          <th>Mensaje</th>
+          <th>Estado</th>
+          <th class="acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody><!-- JS: cada fila debe incluir un <select> para cambiar el estado si el usuario es admin --></tbody>
+    </table>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/mensajes.js"></script>
+</body>
+</html>

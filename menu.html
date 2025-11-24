@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" >
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos Segalu</title>
+
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="stylesheet" href="css/vendor.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- INICIO: Estilos personalizados para los botones del encabezado (re-añadidos) -->
+    <style>
+        /* Variables de color para mayor coherencia */
+        :root {
+            --segalu-gold: #FFD700; /* Un tono dorado o amarillo primario */
+            --segalu-black: #1a1a1a; /* Un negro suave para fondos y textos */
+            --segalu-light-text: #f0f0f0; /* Color de texto claro */
+            --segalu-accent-button: #f26522; /* El naranja original de la plantilla, para el botón REGISTRARSE */
+        }
+
+        /* Estilos para el contenedor de botones en el encabezado */
+        .s-header__auth-buttons {
+            display: flex; /* Asegura que los botones estén en línea */
+            gap: 15px; /* Espacio entre los dos botones */
+            margin-left: auto; /* Empuja este grupo de botones a la derecha, creando espacio con los enlaces del menú */
+            margin-right: 32px; /* Espacio extra a la derecha antes de los íconos de redes sociales */
+            align-items: center; /* Centra los botones verticalmente */
+        }
+
+        /* Estilo para el botón INICIAR SESIÓN (clase btn--stroke) en el encabezado */
+        .s-header__auth-buttons .btn--stroke {
+            color: var(--segalu-light-text);       /* Color de la letra blanco */
+            border-color: var(--segalu-light-text); /* Color del borde blanco */
+            background-color: transparent;         /* Asegura que el fondo sea transparente */
+            padding: 8px 18px; /* Ajuste para que se vea similar a los botones de la plantilla */
+            font-size: 1.4rem; /* Ajuste del tamaño de la fuente */
+        }
+
+        /* Estilo para el botón INICIAR SESIÓN cuando se pasa el ratón por encima */
+        .s-header__auth-buttons .btn--stroke:hover {
+            color: var(--segalu-black); /* Color de la letra oscuro al pasar el ratón */
+            background-color: var(--segalu-light-text);   /* Fondo blanco al pasar el ratón */
+        }
+
+        /* Estilo para el botón REGISTRARSE (clase btn--primary) en el encabezado */
+        .s-header__auth-buttons .btn--primary {
+            background-color: var(--segalu-accent-button); /* Color principal de la plantilla (naranja) */
+            color: var(--segalu-light-text);            /* Color de la letra blanco */
+            padding: 8px 18px; /* Ajuste para que se vea similar a los botones de la plantilla */
+            font-size: 1.4rem; /* Ajuste del tamaño de la fuente */
+        }
+
+        /* Estilo para el botón REGISTRARSE cuando se pasa el ratón por encima */
+        .s-header__auth-buttons .btn--primary:hover {
+            background-color: #e05e1c; /* Un tono un poco más oscuro del naranja para el hover */
+        }
+
+        /* Ajustes para pantallas más pequeñas (menú móvil) */
+        @media screen and (max-width: 1100px) {
+            .s-header__auth-buttons {
+                flex-direction: column; /* Apila los botones verticalmente en el menú móvil */
+                align-items: flex-start; /* Alinea los botones a la izquierda en el menú móvil */
+                gap: 10px; /* Espacio entre los botones apilados */
+                margin-left: 0; /* Elimina el margen automático */
+                margin-top: 2rem; /* Espacio superior para separarlos de los enlaces del menú */
+                margin-right: 0; /* Elimina el margen derecho */
+                width: 100%; /* Ocupa todo el ancho disponible en el menú móvil */
+            }
+            .s-header__auth-buttons .btn {
+                width: 100%; /* Hace que los botones llenen el ancho en el menú móvil */
+                text-align: center; /* Centra el texto dentro de los botones */
+            }
+        }
+    </style>
+    <!-- FIN: Estilos personalizados para los botones del encabezado -->
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/Logo.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/Logo.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/Logo.svg  ">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+
+<body id="top">
+
+
+    <!-- preloader
+    ================================================== -->
+    <div id="preloader">
+        <div id="loader"></div>
+    </div>
+
+
+    <!-- page wrap
+    ================================================== -->
+    <div id="page" class="s-pagewrap">
+
+
+        <!-- # site header 
+        ================================================== -->
+        <header class="s-header">
+
+            <div class="row s-header__inner">
+
+                <div class="s-header__block">
+                    <div class="s-header__logo">
+                        <a class="logo" href="perfil.html   ">
+                            <img src="images/Logo.svg" alt="Eventos Segalu Homepage">
+                        </a>
+                    </div>
+
+                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                </div> <!-- end s-header__block -->
+
+                <nav class="s-header__nav">
+    
+                    <ul class="s-header__menu-links">
+                        <li class="current"><a href="#intro" class="smoothscroll">Inicio</a></li>
+                        <li><a href="#about" class="smoothscroll">Quiénes Somos</a></li>
+                        <li><a href="#footer" class="smoothscroll">Contactos</a></li>
+                        <!-- INICIO: Nuevos botones para iniciar sesión y registrarse en el encabezado (Corregido) -->
+                        <div class="s-header__auth-buttons">
+                        <a href="registrar.html" class="boton-encabezado">REGISTRAR</a>
+                        <a href="perfil.html" class="boton-encabezado">PERFIL</a>
+                        <a href="permiso.html" class="boton-encabezado">SOLICITAD PERMISO</a>
+                        <a href="estado.html" class="boton-encabezado">ESTADO</a>
+                        <button id="logoutHeader" class="boton-encabezado" >CERRAR SESIÓN</button>
+                        </div>
+                        <!-- FIN: Nuevos botones para iniciar sesión y registrarse en el encabezado -->
+
+                    </ul> <!-- s-header__menu-links -->
+
+                    
+
+                    <ul class="s-header__social">
+                        <li>
+                            <a href="https://www.facebook.com/eventossegaluyfantasyproducciones?locale=es_LA" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:"><path d="M20,3H4C3.447,3,3,3.448,3,4v16c0,0.552,0.447,1,1,1h8.615v-6.96h-2.338v-2.725h2.338v-2c0-2.325,1.42-3.592,3.5-3.592 c0.699-0.002,1.399,0.034,2.095,0.107v2.42h-1.435c-1.128,0-1.348,0.538-1.348,1.325v1.735h2.697l-0.35,2.725h-2.348V21H20 c0.553,0,1-0.448,1-1V4C21,3.448,20.553,3,20,3z"></path></svg>
+                                <span class="u-screen-reader-text">Facebook</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.tiktok.com/@eventossegalu" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M20.66 6.98a9.932 9.932 0 0 0-3.641-3.64C15.486 2.447 13.813 2 12 2s-3.486.447-5.02 1.34c-1.533.893-2.747 2.107-3.64 3.64S2 10.187 2 12s.446 3.487 1.34 5.02a9.924 9.924 0 0 0 3.641 3.64C8.514 21.553 10.187 22 12 22s3.486-.447 5.02-1.34a9.932 9.932 0 0 0 3.641-3.64C21.554 15.487 22 13.813 22 12s-.446-3.487-1.34-5.02zM12 3.66c2 0 3.772.64 5.32 1.919-.92 1.174-2.286 2.14-4.1 2.9-1.002-1.813-2.088-3.327-3.261-4.54A7.715 7.715 0 0 1 12 3.66zM5.51 6.8a8.116 8.116 0 0 1 2.711-2.22c1.212 1.201 2.325 2.7 3.34 4.5-2 .6-4.114.9-6.341.9-.573 0-1.006-.013-1.3-.04A8.549 8.549 0 0 1 5.51 6.8zM3.66 12c0-.054.003-.12.01-.2.007-.08.01-.146.01-.2.254.014.641.02 1.161.02 2.666 0 5.146-.367 7.439-1.1.187.373.381.793.58 1.26-1.32.293-2.674 1.006-4.061 2.14S6.4 16.247 5.76 17.5c-1.4-1.587-2.1-3.42-2.1-5.5zM12 20.34c-1.894 0-3.594-.587-5.101-1.759.601-1.187 1.524-2.322 2.771-3.401 1.246-1.08 2.483-1.753 3.71-2.02a29.441 29.441 0 0 1 1.56 6.62 8.166 8.166 0 0 1-2.94.56zm7.08-3.96a8.351 8.351 0 0 1-2.58 2.621c-.24-2.08-.7-4.107-1.379-6.081.932-.066 1.765-.1 2.5-.1.799 0 1.686.034 2.659.1a8.098 8.098 0 0 1-1.2 3.46zm-1.24-5c-1.16 0-2.233.047-3.22.14a27.053 27.053 0 0 0-.68-1.62c2.066-.906 3.532-2.006 4.399-3.3 1.2 1.414 1.854 3.027 1.96 4.84-.812-.04-1.632-.06-2.459-.06z"></path></svg>
+                                <span class="u-screen-reader-text">TikTok</span>
+                            </a>
+                        </li>
+                    </ul> <!-- s-header__social -->
+    
+                </nav> <!-- end s-header__nav -->
+
+            </div> <!-- end s-header__inner -->
+
+        </header> <!-- end s-header -->
+
+
+        <!-- # site-content
+        ================================================== -->
+        <section id="content" class="s-content">
+
+
+            <!-- intro
+            ----------------------------------------------- -->
+            <section id="intro" class="s-intro target-section">
+
+                <div class="s-intro__bg"></div>
+
+                <div class="row s-intro__content">
+
+                    <div class="s-intro__content-bg"></div>
+
+                    <div class="column lg-12 s-intro__content-inner">
+                        
+                        <h1 class="s-intro__content-title">
+                        Eventos Segalu.
+                        </h1>
+
+                        <div class="s-intro__content-buttons">
+                            <!-- Botón "Más sobre nosotros", ya no apunta a #download -->
+                            <a href="#about" class="btn btn--stroke s-intro__content-btn smoothscroll">Más Sobre Nosotros</a>
+                            <!-- Botón de video, actualizado con tu video mp4 -->
+                            <a href="images/video/videosegaluboda.mp4" class="s-intro__content-video-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M7 6v12l10-6z"></path></svg>
+                            </a>
+                        </div>
+                        
+                    </div> <!-- s-intro__content-inner -->
+
+                </div> <!-- s-intro__content -->
+
+                <div class="s-intro__scroll-down">
+                    <a href="#about" class="smoothscroll">
+                        <span>Desplázate hacia abajo</span>
+                    </a>
+                </div> <!-- s-intro__scroll-down -->
+
+            </section> <!-- end s-intro -->
+
+
+            <!-- about
+            ----------------------------------------------- -->
+            <section id="about" class="s-about target-section">
+
+                <div class="row section-header" data-num="01">
+                    <h3 class="column lg-12 section-header__pretitle pretitle text-pretitle">Quiénes Somos</h3>
+                    <div class="column lg-6 stack-on-1100 section-header__primary">
+                        <h2 class="title text-display-1">
+                        Eventos Segalu es una empresa líder en la planificación y realización de eventos sociales. Diseñamos experiencias memorables y gestionamos soluciones digitales integrales.
+                        </h2>
+                    </div>
+                    <div class="column lg-6 stack-on-1100 section-header__secondary">
+                        <p class="desc">
+                        Fundada en 2017 en Carabayllo, Segalu S.A.C. se ha caracterizado por su compromiso con la excelencia y la mejora continua. Comenzamos con reuniones pequeñas y hemos crecido ofreciendo una gama diversa de servicios para todo tipo de celebración, desde cumpleaños hasta bodas y graduaciones.
+                        </p>
+                    </div>
+                </div> <!-- end section-header -->
+
+                <div class="row process-list list-block show-ctr block-lg-one-half block-tab-whole">
+    
+                    <div class="column list-block__item">
+                        <div class="list-block__title">
+                            <h3 class="h5">Planificación</h3>
+                        </div>
+                        <div class="list-block__text">
+                            <p>
+                            Analizamos tus ideas y necesidades para conceptualizar el evento perfecto. Desde la selección de menús hasta la ambientación, cada detalle es considerado para una experiencia única.
+                            </p>
+                        </div>
+                    </div> <!-- end list-block__item -->
+
+                    <div class="column list-block__item">
+                        <div class="list-block__title">
+                            <h3 class="h5">Personalización</h3>
+                        </div>
+                        <div class="list-block__text">
+                            <p>
+                            Diseñamos propuestas a medida que reflejan tu estilo. Ofrecemos una amplia variedad de opciones en decoración, catering y entretenimiento, adaptadas a tus gustos.
+                            </p>
+                        </div>
+                    </div> <!-- end list-block__item -->
+        
+                    <div class="column list-block__item">
+                        <div class="list-block__title">
+                            <h3 class="h5">Ejecución</h3>
+                        </div>
+                        <div class="list-block__text">
+                            <p>
+                            Coordinamos cada fase del evento con precisión, asegurando que todo se desarrolle sin contratiempos. Nuestro equipo se encarga de la logística y el personal para una experiencia impecable.
+                            </p>
+                        </div>
+                    </div> <!-- end list-block__item -->
+        
+                    <div class="column list-block__item">
+                        <div class="list-block__title">
+                            <h3 class="h5">Seguimiento</h3>
+                        </div>
+                        <div class="list-block__text">
+                            <p>
+                            Tras el evento, mantenemos una comunicación abierta para asegurar tu satisfacción y obtener retroalimentación, buscando siempre mejorar y fortalecer nuestra relación.
+                            </p>
+                        </div>
+                    </div> <!-- end list-block__item -->
+
+                </div> <!-- end process-list -->
+
+            </section> <!-- end s-about -->
+
+            <!-- testimonials
+            ----------------------------------------------- -->
+            <section id="testimonials" class="s-testimonials">
+
+                <div class="row s-testimonials__content">
+                    <div class="column lg-12">
+        
+                        <div class="swiper-container s-testimonials__slider">
+        
+                            <div class="swiper-wrapper">
+    
+                                <div class="s-testimonials__slide swiper-slide">
+                                    <div class="s-testimonials__author">
+                                        <img src="images/avatars/user-02.jpg" alt="Imagen de Testimonio 1" class="s-testimonials__avatar">
+                                        <cite class="s-testimonials__cite">
+                                            <strong>Ana Rodríguez</strong>
+                                            <span>Cliente de Boda</span>
+                                        </cite>
+                                    </div>
+                                    <p>
+                                    "La atención de Eventos Segalu fue excepcional. Cada detalle de nuestra boda fue perfecto y superó nuestras expectativas. ¡Realmente hacen magia!"
+                                    </p>
+                                </div> <!-- end s-testimonials__slide -->
+                
+                                <div class="s-testimonials__slide swiper-slide">
+                                    <div class="s-testimonials__author">
+                                        <img src="images/avatars/user-03.jpg" alt="Imagen de Testimonio 2" class="s-testimonials__avatar">
+                                        <cite class="s-testimonials__cite">
+                                            <strong>Carlos Gómez</strong>
+                                            <span>Cliente de Graduación</span>
+                                        </cite>
+                                    </div>
+                                    <p>
+                                    "Gracias a Eventos Segalu, la graduación de mi hija fue un evento inolvidable. La organización fue impecable y todo el proceso, desde la planificación hasta la ejecución, fue muy fluido."
+                                    </p>
+                                </div> <!-- end s-testimonials__slide -->
+                
+                                <div class="s-testimonials__slide swiper-slide">
+                                    <div class="s-testimonials__author">
+                                        <img src="images/avatars/user-01.jpg" alt="Imagen de Testimonio 3" class="s-testimonials__avatar">
+                                        <cite class="s-testimonials__cite">
+                                            <strong>Sofía Pérez</strong>
+                                            <span>Cliente de Quinceañera</span>
+                                        </cite>
+                                    </div>
+                                    <p>
+                                    "No puedo estar más feliz con la fiesta de 15 años de mi hija. Eventos Segalu transformó nuestras ideas en una realidad deslumbrante. ¡Un servicio de primera!"
+                                    </p>
+                                </div> <!-- end s-testimonials__slide -->
+        
+                                <div class="s-testimonials__slide swiper-slide">
+                                    <div class="s-testimonials__author">
+                                        <img src="images/avatars/user-06.jpg" alt="Imagen de Testimonio 4" class="s-testimonials__avatar">
+                                        <cite class="s-testimonials__cite">
+                                            <strong>Javier Torres</strong>
+                                            <span>Organizador de Eventos Corporativos</span>
+                                        </cite>
+                                    </div>
+                                    <p>
+                                    "Eventos Segalu es nuestro socio de confianza para todos los eventos corporativos. Su plataforma digital y su equipo profesional hacen que cada lanzamiento o reunión sea un éxito asegurado."
+                                    </p>
+                                </div> <!-- end s-testimonials__slide -->
+            
+                            </div> <!-- end swiper-wrapper -->
+        
+                            <div class="swiper-pagination"></div>
+        
+                        </div> <!-- end swiper-container -->
+        
+                    </div> <!-- end column -->
+                </div> <!-- end s-testimonials__content -->
+
+            </section> <!-- end testimonials -->
+
+        </section>  <!-- end content -->
+
+
+        <!-- # site-footer
+        ================================================== -->
+        <footer id="footer" class="s-footer target-section">
+
+            <div class="row section-header" data-num="04">
+                <h3 class="column lg-12 section-header__pretitle text-pretitle">Contáctanos</h3>
+                <div class="column lg-6 stack-on-1100 section-header__primary">
+                    <h2 class="title text-display-1">
+                    ¿Tienes una idea o un proyecto épico en mente? Habla con nosotros. 
+                    Trabajemos juntos para crear algo grandioso. 
+                    Envíanos un mensaje a <a href="mailto:eventossegalu@gmail.com" title="">eventossegalu@gmail.com</a>
+                    </h2>
+                </div>    
+                <div class="column lg-6 stack-on-1100 section-header__secondary">
+                    
+                    <div class="contact-block">
+                         <h6>Dónde Encontrarnos</h6>
+                        <p>
+                        Av. Manuel Prado, cuadra 1 <br>
+                        Carabayllo, Lima <br>
+                        Perú
+                        </p>
+                    </div>
+
+                    <div class="contact-block">
+                        <h6>Información de Contacto</h6>
+                        <ul class="contact-list">
+                            <li><a href="tel:+51975432345">+51 975 432 345</a></li>
+                            <li><a href="tel:+51971239876">+51 971 239 876</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div> <!-- end section-header -->
+
+            <div class="row list-block block-lg-one-half block-tab-whole block-stack-on-1000 s-footer__btns">
+                <div class="column list-block__item">
+                    <div class="s-footer__contact-btn">
+                        <a href="mailto:eventossegalu@gmail.com" class="btn btn--primary u-fullwidth">
+                            Hablemos 
+                        </a>
+                    </div>
+                </div>
+                <div class="column list-block__item">
+                    <div class="subscribe-form s-footer__subscribe">
+                        <h6>Suscríbete</h6>
+                        <form id="mc-form" class="mc-form">
+                            <input type="email" name="EMAIL" id="mce-EMAIL" class="u-fullwidth text-center" placeholder="Tu dirección de correo" title="La porción del dominio de la dirección de correo electrónico es invalid (the portion after the @)." pattern="^([^\x00-\x20\x22\x28\x29\x2c\x2e\x3a-\x3c\x3e\x40\x5b-\x5d\x7f-\xff]+|\x22([^\x0d\x22\x5c\x80-\xff]|\x5c[\x00-\x7f])*\x22)(\x2e([^\x00-\x20\x22\x28\x29\x2c\x2e\x3a-\x3c\x3e\x40\x5b-\x5d\x7f-\xff]+|\x22([^\x0d\x22\x5c\x80-\xff]|\x5c[\x00-\x7f])*\x22))*\x40([^\x00-\x20\x22\x28\x29\x2c\x2e\x3a-\x3c\x3e\x40\x5b-\x5d\x7f-\xff]+|\x5b([^\x0d\x5b-\x5d\x80-\xff]|\x5c[\x00-\x7f])*\x5d)(\x2e([^\x00-\x20\x22\x28\x29\x2c\x2e\x3a-\x3c\x3e\x40\x5b-\x5d\x7f-\xff]+|\x5b([^\x0d\x5b-\x5d\x80-\xff]|\x5c[\x00-\x7f])*\x5d))*(\.\w{2,})+$" required>
+                            <input type="submit" name="subscribe" value="Suscribirse" class="btn btn--primary u-fullwidth">
+                            <!-- <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_cdb7b577e41181934ed6a6a44_9a91cfe7b3" tabindex="-1" value=""></div> -->
+                            <div class="mc-status"></div>
+                        </form>
+                    </div>
+                </div>
+            </div> <!-- end s-footer__btns -->
+
+            <div class="row s-footer__bottom">
+
+                <div class="column lg-6 tab-12 s-footer__bottom-left">
+                    <ul class="s-footer__social">
+                        <li>
+                             <a href="https://www.facebook.com/eventossegaluyfantasyproducciones?locale=es_LA" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:"><path d="M20,3H4C3.447,3,3,3.448,3,4v16c0,0.552,0.447,1,1,1h8.615v-6.96h-2.338v-2.725h2.338v-2c0-2.325,1.42-3.592,3.5-3.592 c0.699-0.002,1.399,0.034,2.095,0.107v2.42h-1.435c-1.128,0-1.348,0.538-1.348,1.325v1.735h2.697l-0.35,2.725h-2.348V21H20 c0.553,0,1-0.448,1-1V4C21,3.448,20.553,3,20,3z"></path></svg>
+                                <span class="u-screen-reader-text">Facebook</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.tiktok.com/@eventossegalu" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M20.66 6.98a9.932 9.932 0 0 0-3.641-3.64C15.486 2.447 13.813 2 12 2s-3.486.447-5.02 1.34c-1.533.893-2.747 2.107-3.64 3.64S2 10.187 2 12s.446 3.487 1.34 5.02a9.924 9.924 0 0 0 3.641 3.64C8.514 21.553 10.187 22 12 22s3.486-.447 5.02-1.34a9.932 9.932 0 0 0 3.641-3.64C21.554 15.487 22 13.813 22 12s-.446-3.487-1.34-5.02zM12 3.66c2 0 3.772.64 5.32 1.919-.92 1.174-2.286 2.14-4.1 2.9-1.002-1.813-2.088-3.327-3.261-4.54A7.715 7.715 0 0 1 12 3.66zM5.51 6.8a8.116 8.116 0 0 1 2.711-2.22c1.212 1.201 2.325 2.7 3.34 4.5-2 .6-4.114.9-6.341.9-.573 0-1.006-.013-1.3-.04A8.549 8.549 0 0 1 5.51 6.8zM3.66 12c0-.054.003-.12.01-.2.007-.08.01-.146.01-.2.254.014.641.02 1.161.02 2.666 0 5.146-.367 7.439-1.1.187.373.381.793.58 1.26-1.32.293-2.674 1.006-4.061 2.14S6.4 16.247 5.76 17.5c-1.4-1.587-2.1-3.42-2.1-5.5zM12 20.34c-1.894 0-3.594-.587-5.101-1.759.601-1.187 1.524-2.322 2.771-3.401 1.246-1.08 2.483-1.753 3.71-2.02a29.441 29.441 0 0 1 1.56 6.62 8.166 8.166 0 0 1-2.94.56zm7.08-3.96a8.351 8.351 0 0 1-2.58 2.621c-.24-2.08-.7-4.107-1.379-6.081.932-.066 1.765-.1 2.5-.1.799 0 1.686.034 2.659.1a8.098 8.098 0 0 1-1.2 3.46zm-1.24-5c-1.16 0-2.233.047-3.22.14a27.053 27.053 0 0 0-.68-1.62c2.066-.906 3.532-2.006 4.399-3.3 1.2 1.414 1.854 3.027 1.96 4.84-.812-.04-1.632-.06-2.459-.06z"></path></svg>
+                                <span class="u-screen-reader-text">TikTok</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="column lg-6 tab-12 s-footer__bottom-right">
+                    <div class="ss-copyright">
+                        <span>© Copyright Eventos Segalu 2025</span> 
+                        <span>Diseño por <a href="https://www.styleshout.com/">StyleShout</a></span>
+                    </div>
+                </div>
+
+            </div> <!-- s-footer__bottom -->
+    
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Volver arriba" href="#top">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M6 4h12v2H6zm5 10v6h2v-6h5l-6-6-6 6z"></path></svg>
+                </a>
+            </div> <!-- end ss-go-top -->
+    
+        </footer> <!-- end footer -->
+
+     <!-- Sección para mostrar perfil cuando se hace clic en el botón PERFIL -->
+  <section id="perfil-section" style="display: none; padding: 2rem">
+    <h2>Mi Perfil</h2>
+    <form id="perfilForm">
+      <label>Nombre:<br><input type="text" name="nombre" required /></label><br><br>
+      <label>Teléfono:<br><input type="text" name="telefono" /></label><br><br>
+      <label>Fecha de evento:<br><input type="date" name="fecha_evento" /></label><br><br>
+      <label>Sede:<br>
+        <select name="numero_sede">
+          <option value="I">Sede I</option>
+          <option value="II">Sede II</option>
+        </select>
+      </label><br><br>
+      <button type="submit">Actualizar Perfil</button>
+    </form>
+  </section>
+
+  <div class="what" style="z-index:9999999;position:fixed;bottom:17px;left:20px">
+  <a href="https://wa.me/51945754880?text=Hola, necesito ayuda con la inscripción del evento." target="_blank">
+    <img src="/images/icons/whatsapp-line.svg" style="width:70px">
+  </a>
+</div>
+
+      <!-- Scripts existentes -->
+    <script src="js/plugins.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Script que gestiona la lógica del perfil -->
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="js/logout.js"></script>
+    
+    <!-- SDK de Supabase (global window.supabase) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Tu inicializador -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- El resto de tus módulos -->
+<script type="module" src="js/registrar.js"></script>
+
+    
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solocitar Permiso</title>
+    <link rel="stylesheet" href="css/permiso.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="video-bg">
+    <source src="images/video/Fondo 12.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+    <div class="container_registrar">
+        <h1 class="solicitar_titulo">Solicitar Permiso</h1>
+        <p class="solicitar_descripcion">Para solicitar un permiso, por favor completa el siguiente formulario:</p>
+        
+        <form id="permissionForm">
+            <div>
+            
+            <div>
+                <label name="solicitar_descripcion">MENSAJE DE SOLICITUD:</label>
+                <textarea name="mensaje_solicitud" rows="8" placeholder="Escribe tu mensaje aquí" required> </textarea>
+            </div>
+            <div>
+                <button type="submit" class="button">Enviar Solicitud</button>
+                <button type="button" id="backToMenu" class="button">Regresar</button>
+                <button type="button" id="goToEstado" class="button">Estado</button>
+            </div>
+            </div>
+            
+        </form>
+    </div>
+        <div class="what" style="z-index:9999999;position:fixed;bottom:17px;right:20px">
+     <a href="https://wa.me/51907456423?text=Hola, necesito ayuda con la inscripción del evento." target="_blank">
+         <img src="/images/icons/whatsapp-line.svg" style="width:70px">
+     </a>
+    </div>
+
+    <!-- SDK Supabase primero (sin type="module") -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Inicializador que crea window.supabase (type="module") -->
+  <script type="module" src="js/supabase.js"></script>
+
+  <!-- Tu navegación y lógica de solicitud (type="module") -->
+  <script type="module" src="js/permiso-navegacion.js"></script>
+
+</body>
+</html>

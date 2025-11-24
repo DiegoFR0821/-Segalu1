@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado del Evento</title>
+    <link rel="stylesheet" href="css/estado.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="video-bg">
+    <source src="images/video/Fondo 12.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+    <div class="estado-container">
+        <h1>Estado de tu Evento</h1>
+        <div class="estado-card">
+            <span class="estado-label">Estado actual:</span>
+            <span class="estado-valor estado-enproceso" id="estadoValor">En proceso</span>
+        </div>
+        <div class="estado-opciones">
+            <button class="estado-btn" data-estado="pendiente">Pendiente</button>
+            <button class="estado-btn" data-estado="aprobado">Aprobado</button>
+            <button class="estado-btn" data-estado="modificado">Modificado</button>
+            <button class="estado-btn" data-estado="rechazado">Rechazado</button>
+        </div>
+        <button class="estado-btn" id="backToMenu" style="margin-top:24px;">Regresar al Menú</button>
+    </div>
+    <div class="what" style="z-index:9999999;position:fixed;bottom:17px;left:20px">
+     <a href="https://wa.me/51907456423?text=Hola, necesito ayuda con la inscripción del evento." target="_blank">
+        <img src="/images/icons/whatsapp-line.svg" style="width:70px">
+    </a>
+    </div>
+    
+    <!-- SDK Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Inicializador de tu cliente -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- Estado: CÁRGALO COMO MÓDULO -->
+<script type="module" src="js/estado.js"></script>
+</body>
+</html>

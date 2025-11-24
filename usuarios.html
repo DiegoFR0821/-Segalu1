@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestión de Usuarios • Eventos Segalu</title>
+
+  <!-- Estilos globales existentes -->
+  <link rel="stylesheet" href="css/vendor.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+
+  <!-- Estilos mínimos para la tabla -->
+  <style>
+    table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+    th, td { padding: .8rem 1rem; border-bottom: 1px solid #e5e5e5; text-align: left; }
+    th { background:#f5f5f5; }
+    tr:hover { background:#fafafa; }
+    .acciones button { margin-right:.5rem; }
+    dialog::backdrop { background: rgba(0,0,0,.35); }
+    dialog { border:none; border-radius:.5rem; padding:2rem; max-width:420px; width:90%; }
+    dialog form { display:flex; flex-direction:column; gap:1rem; }
+    dialog form input, dialog form select { padding:.5rem; }
+  </style>
+</head>
+
+<body>
+  <header class="admin-header">
+    <a href="admin.html" class="admin-header__logo">
+      <img src="images/Logo.svg" alt="Logo Eventos Segalu" />
+    </a>
+    <span class="admin-header__title">Usuarios</span>
+    <span class="admin-header__spacer"></span>
+    <button id="btnVolver" class="admin-header__logout">Volver</button>
+  </header>
+
+  <main>
+    <h1>Gestión de Usuarios</h1>
+    <button id="btnNuevo" class="btn">Nuevo usuario</button>
+
+    <!-- Tabla -->
+    <table id="tablaUsuarios">
+      <thead>
+        <tr>
+          <th>Nombre</th><th>Email</th><th>Teléfono</th>
+          <th>Sede</th><th>Rol</th><th class="acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody><!-- se rellena por JS --></tbody>
+    </table>
+  </main>
+
+  <!-- Modal Alta / Edición -->
+  <dialog id="dlgUsuario">
+    <form id="formUsuario">
+  <h2 id="dlgTitle">Nuevo usuario</h2>
+
+  <input type="hidden" name="id" />
+
+  <label>Nombre
+    <input name="nombre" required />
+  </label>
+
+  <label>Email
+    <input name="email" type="email"  />
+  </label>
+
+  <!-- Fila contraseña solo visible en ALTA -->
+  <div id="filaPassword">
+    <label>Contraseña
+      <input name="password" type="password" minlength="6" />
+    </label>
+  </div>
+
+  <label>Teléfono
+    <input name="telefono" />
+  </label>
+
+  <label>N° Sede
+    <input name="numero_sede" type="number" min="1" />
+  </label>
+
+  <label>Rol
+    <select name="rol" required>
+      <option value="cliente">Cliente</option>
+      <option value="admin">Admin</option>
+    </select>
+  </label>
+
+  <div style="text-align:right">
+    <button type="button" id="btnCancelar">Cancelar</button>
+    <button type="submit">Guardar</button>
+  </div>
+</form>
+
+  </dialog>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/usuarios.js"></script>
+</body>
+</html>

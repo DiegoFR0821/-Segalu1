@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Información</title>
+  <link rel="stylesheet" href="css/registrar.css">
+</head>
+<body>
+  <video autoplay muted loop playsinline class="video-bg">
+    <source src="images/video/Fondo 12.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+
+  <div class="titulo"><h1>Registra tu Información</h1></div>
+
+  <div class="container-form">
+    <form id="registrationForm" enctype="multipart/form-data">
+      <h3>Completa los datos de tu evento</h3>
+
+      <div class="container-input">
+        <label>Hora de inicio del evento</label>
+        <input type="time" name="start_time" required>
+      </div>
+
+      <div class="container-input">
+        <label>Nombre de tu promoción</label>
+        <input type="text" name="promotion_name" placeholder="Nombre de la promoción" required>
+      </div>
+
+      <div class="container-input">
+        <label>Color de tu promoción</label>
+        <input type="text" name="promotion_color_text" placeholder="Ej: Negro" required>
+        <input class="color" type="color" name="promotion_color_picker" required>
+      </div>
+
+      <div class="container-input">
+        <label>Teléfono de contacto</label>
+        <input type="tel" name="phone">
+      </div>
+
+      <div class="container-input">
+        <label>Bocaditos dulces</label>
+        <textarea name="bocaditos_dulces" rows="5" placeholder="Describe los bocaditos dulces" required></textarea>
+      </div>
+
+      <div class="container-input">
+        <label>Bocaditos salados</label>
+        <textarea name="bocaditos_salados" rows="5" placeholder="Describe los bocaditos salados" required></textarea>
+      </div>
+
+      <div class="container-input">
+        <label>Sube la lista de alumnos (CSV / Excel)</label required>
+        <input type="file" name="alumnos_list_url" accept=".csv,.xlsx,.xls,.pdf,.doc,.png,.jpg" >
+      </div>
+
+      <div class="container-input">
+        <label>Selecciona la carne</label>
+        <select name="carne_selection" required>
+          <option value="" disabled selected>--- Selecciona la carne ---</option>
+          <option value="asado_res">Asado de res</option>
+          <option value="pavo_horno">Medallones de pavo al horno</option>
+          <option value="chuleta_cerdo">Chuleta de cerdo al horno</option>
+          <option value="pollo_hierbas">Pollo al horno con hierbas finas</option>
+          <option value="chancho_horno">Chancho al horno</option>
+        </select>
+      </div>
+
+      <div class="container-input">
+        <label>Selecciona el arroz</label>
+        <select name="arroz_selection" required>
+          <option value="" disabled selected>--- Selecciona el arroz ---</option>
+          <option value="blanco">Blanco</option>
+          <option value="jardinera">A la jardinera</option>
+          <option value="arabe">Árabe</option>
+          <option value="primaveral">Primaveral</option>
+        </select>
+      </div>
+
+      <div class="container-input">
+        <label>Selecciona la ensalada</label>
+        <select name="ensalada_selection" required>
+          <option value="" disabled selected>--- Selecciona la ensalada ---</option>
+          <option value="waldorf">Waldorf</option>
+          <option value="primaveral">Primaveral</option>
+          <option value="rusa">Rusa</option>
+          <option value="blanca">Blanca</option>
+          <option value="mixta">Mixta</option>
+          <option value="al_vapor">Al vapor</option>
+        </select>
+      </div>
+
+      <div class="container-input">
+        <label>Modelo de la torta</label>
+        <select name="torta_model" required>
+          <option value="" disabled selected>--- Selecciona el modelo ---</option>
+          <option value="op1">Opción 1</option>
+          <option value="op2">Opción 2</option>
+          <option value="op3">Opción 3</option>
+        </select>
+      </div>
+
+      <div class="container-input">
+        <label>Hora loca</label>
+        <select name="hora_loca" required>
+          <option value="" disabled selected>--- Selecciona la hora loca ---</option>
+          <option value="terror">Terror</option>
+          <option value="rumbera">Rumbera (La máscara y Gatúbela)</option>
+          <option value="reguetonera">Reguetonera</option>
+        </select>
+      </div>
+      <!--terminos y condiciones-->
+      <div>
+        <label>Acepto los <a href="termis.html"class="termino_condiciones"target="_blank" rel="noopener noreferrer" required>terminos y condiciones</a>
+          <input type="checkbox" >
+        </label>
+      </div>
+
+      <button type="submit" class="button">Guardar Registro</button>
+      <button type="button" id="backToMenu" class="button">Regresar</button>
+    </form>
+    
+
+  <div class="container-image">
+    <ul>
+      <img src="images/xv/foto_15.jpg" alt="Registrar Imagen">
+      <img src="images/xv/quinceaños_entrada.jpg" alt="Registrar Imagen">
+      <img src="images/mesa/mesa_queso3.jpg" alt="Registrar Imagen">
+    </ul>
+  </div>
+    <div class="what" style="z-index:9999999;position:fixed;bottom:17px;right:20px">
+     <a href="https://wa.me/51907456423?text=Hola, necesito ayuda con la inscripción del evento." target="_blank">
+         <img src="/images/icons/whatsapp-line.svg" style="width:70px">
+     </a>
+    </div>
+</div>
+  <!-- SDK de Supabase (global window.supabase) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Tu inicializador -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- El resto de tus módulos -->
+<script type="module" src="js/registrar.js"></script>
+
+</body>
+</html>

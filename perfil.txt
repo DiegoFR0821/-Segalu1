@@ -1,0 +1,10 @@
+<!-- Cargar el SDK de Supabase desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Luego tu archivo con las credenciales -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- Finalmente, la lógica del perfil -->
+<script type="module" src="js/perfil.js"></script>
+
+  <script type="module" src="js/perfil.js"></script>

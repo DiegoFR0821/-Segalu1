@@ -1,0 +1,465 @@
+-- Schemas
+CREATE SCHEMA IF NOT EXISTS public;
+CREATE SCHEMA IF NOT EXISTS auth;
+CREATE SCHEMA IF NOT EXISTS storage;
+CREATE SCHEMA IF NOT EXISTS realtime;
+CREATE SCHEMA IF NOT EXISTS vault;
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE SCHEMA IF NOT EXISTS graphql;
+CREATE SCHEMA IF NOT EXISTS graphql_public;
+
+-- Tables
+-- auth.users
+CREATE TABLE auth.users (
+    instance_id UUID,
+    id UUID PRIMARY KEY,
+    aud CHARACTER VARYING,
+    role CHARACTER VARYING,
+    email CHARACTER VARYING,
+    encrypted_password CHARACTER VARYING,
+    email_confirmed_at TIMESTAMP WITH TIME ZONE,
+    invited_at TIMESTAMP WITH TIME ZONE,
+    confirmation_token CHARACTER VARYING,
+    confirmation_sent_at TIMESTAMP WITH TIME ZONE,
+    recovery_token CHARACTER VARYING,
+    recovery_sent_at TIMESTAMP WITH TIME ZONE,
+    email_change_token_new CHARACTER VARYING,
+    email_change CHARACTER VARYING,
+    email_change_sent_at TIMESTAMP WITH TIME ZONE,
+    last_sign_in_at TIMESTAMP WITH TIME ZONE,
+    raw_app_meta_data JSONB,
+    raw_user_meta_data JSONB,
+    is_super_admin BOOLEAN,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    phone TEXT UNIQUE,
+    phone_confirmed_at TIMESTAMP WITH TIME ZONE,
+    phone_change TEXT,
+    phone_change_token CHARACTER VARYING,
+    phone_change_sent_at TIMESTAMP WITH TIME ZONE,
+    confirmed_at TIMESTAMP WITH TIME ZONE GENERATED ALWAYS AS (LEAST(email_confirmed_at, phone_confirmed_at)) STORED,
+    email_change_token_current CHARACTER VARYING,
+    email_change_confirm_status SMALLINT CHECK (email_change_confirm_status >= 0 AND email_change_confirm_status <= 2),
+    banned_until TIMESTAMP WITH TIME ZONE,
+    reauthentication_token CHARACTER VARYING,
+    reauthentication_sent_at TIMESTAMP WITH TIME ZONE,
+    is_sso_user BOOLEAN NOT NULL DEFAULT false,
+    deleted_at TIMESTAMP WITH TIME ZONE,
+    is_anonymous BOOLEAN NOT NULL DEFAULT false
+);
+
+-- auth.refresh_tokens
+CREATE TABLE auth.refresh_tokens (
+    instance_id UUID,
+    id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    token CHARACTER VARYING UNIQUE,
+    user_id CHARACTER VARYING,
+    revoked BOOLEAN,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    parent CHARACTER VARYING,
+    session_id UUID
+);
+
+-- auth.instances
+CREATE TABLE auth.instances (
+    id UUID PRIMARY KEY,
+    uuid UUID,
+    raw_base_config TEXT,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE
+);
+
+-- auth.audit_log_entries
+CREATE TABLE auth.audit_log_entries (
+    instance_id UUID,
+    id UUID PRIMARY KEY,
+    payload JSON,
+    created_at TIMESTAMP WITH TIME ZONE,
+    ip_address CHARACTER VARYING NOT NULL DEFAULT ''::character varying
+);
+
+-- auth.schema_migrations
+CREATE TABLE auth.schema_migrations (
+    version CHARACTER VARYING PRIMARY KEY
+);
+
+-- storage.buckets
+CREATE TABLE storage.buckets (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    owner UUID,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    public BOOLEAN DEFAULT false,
+    avif_autodetection BOOLEAN DEFAULT false,
+    file_size_limit BIGINT,
+    allowed_mime_types TEXT[],
+    owner_id TEXT
+);
+
+-- storage.objects
+CREATE TABLE storage.objects (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    bucket_id TEXT,
+    name TEXT,
+    owner UUID,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    last_accessed_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    metadata JSONB,
+    path_tokens TEXT[] GENERATED ALWAYS AS (string_to_array(name, '/'::text)) STORED,
+    version TEXT,
+    owner_id TEXT,
+    user_metadata JSONB
+);
+
+-- storage.migrations
+CREATE TABLE storage.migrations (
+    id SERIAL PRIMARY KEY,
+    name CHARACTER VARYING(255) UNIQUE NOT NULL,
+    hash CHARACTER VARYING(32) NOT NULL,
+    executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- vault.secrets
+CREATE TABLE vault.secrets (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT,
+    description TEXT NOT NULL DEFAULT ''::text,
+    secret TEXT NOT NULL,
+    key_id UUID,
+    nonce BYTEA DEFAULT vault._crypto_aead_det_noncegen(),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- auth.identities
+CREATE TABLE auth.identities (
+    provider_id TEXT NOT NULL,
+    user_id UUID NOT NULL,
+    identity_data JSONB NOT NULL,
+    provider TEXT NOT NULL,
+    last_sign_in_at TIMESTAMP WITH TIME ZONE,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    email TEXT GENERATED ALWAYS AS (lower((identity_data ->> 'email'::text))) STORED
+);
+
+-- auth.sessions
+CREATE TABLE auth.sessions (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    factor_id UUID,
+    aal USER-DEFINED,
+    not_after TIMESTAMP WITH TIME ZONE,
+    refreshed_at TIMESTAMP,
+    user_agent TEXT,
+    ip INET,
+    tag TEXT
+);
+
+-- auth.mfa_factors
+CREATE TABLE auth.mfa_factors (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    friendly_name TEXT,
+    factor_type USER-DEFINED,
+    status USER-DEFINED,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    secret TEXT,
+    phone TEXT,
+    last_challenged_at TIMESTAMP WITH TIME ZONE UNIQUE,
+    web_authn_credential JSONB,
+    web_authn_aaguid UUID
+);
+
+-- auth.mfa_challenges
+CREATE TABLE auth.mfa_challenges (
+    id UUID PRIMARY KEY,
+    factor_id UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    verified_at TIMESTAMP WITH TIME ZONE,
+    ip_address INET NOT NULL,
+    otp_code TEXT,
+    web_authn_session_data JSONB
+);
+
+-- auth.mfa_amr_claims
+CREATE TABLE auth.mfa_amr_claims (
+    session_id UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    authentication_method TEXT NOT NULL,
+    id UUID PRIMARY KEY
+);
+
+-- auth.sso_providers
+CREATE TABLE auth.sso_providers (
+    id UUID PRIMARY KEY,
+    resource_id TEXT CHECK (resource_id = NULL::text OR char_length(resource_id) > 0),
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE
+);
+
+-- auth.sso_domains
+CREATE TABLE auth.sso_domains (
+    id UUID PRIMARY KEY,
+    sso_provider_id UUID NOT NULL,
+    domain TEXT NOT NULL CHECK (char_length(domain) > 0),
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE
+);
+
+-- auth.saml_providers
+CREATE TABLE auth.saml_providers (
+    id UUID PRIMARY KEY,
+    sso_provider_id UUID NOT NULL,
+    entity_id TEXT NOT NULL CHECK (char_length(entity_id) > 0),
+    metadata_xml TEXT NOT NULL CHECK (char_length(metadata_xml) > 0),
+    metadata_url TEXT CHECK (metadata_url = NULL::text OR char_length(metadata_url) > 0),
+    attribute_mapping JSONB,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    name_id_format TEXT
+);
+
+-- auth.saml_relay_states
+CREATE TABLE auth.saml_relay_states (
+    id UUID PRIMARY KEY,
+    sso_provider_id UUID NOT NULL,
+    request_id TEXT NOT NULL CHECK (char_length(request_id) > 0),
+    for_email TEXT,
+    redirect_to TEXT,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    flow_state_id UUID
+);
+
+-- auth.flow_state
+CREATE TABLE auth.flow_state (
+    id UUID PRIMARY KEY,
+    user_id UUID,
+    auth_code TEXT NOT NULL,
+    code_challenge_method USER-DEFINED,
+    code_challenge TEXT NOT NULL,
+    provider_type TEXT NOT NULL,
+    provider_access_token TEXT,
+    provider_refresh_token TEXT,
+    created_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    authentication_method TEXT NOT NULL,
+    auth_code_issued_at TIMESTAMP WITH TIME ZONE
+);
+
+-- auth.one_time_tokens
+CREATE TABLE auth.one_time_tokens (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    token_type USER-DEFINED,
+    token_hash TEXT NOT NULL CHECK (char_length(token_hash) > 0),
+    relates_to TEXT NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT now(),
+    updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT now()
+);
+
+-- realtime.schema_migrations
+CREATE TABLE realtime.schema_migrations (
+    version BIGINT PRIMARY KEY,
+    inserted_at TIMESTAMP
+);
+
+-- storage.s3_multipart_uploads
+CREATE TABLE storage.s3_multipart_uploads (
+    id TEXT PRIMARY KEY,
+    in_progress_size BIGINT NOT NULL DEFAULT 0,
+    upload_signature TEXT NOT NULL,
+    bucket_id TEXT NOT NULL,
+    key TEXT NOT NULL,
+    version TEXT NOT NULL,
+    owner_id TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    user_metadata JSONB
+);
+
+-- storage.s3_multipart_uploads_parts
+CREATE TABLE storage.s3_multipart_uploads_parts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    upload_id TEXT NOT NULL,
+    size BIGINT NOT NULL DEFAULT 0,
+    part_number INTEGER NOT NULL,
+    bucket_id TEXT NOT NULL,
+    key TEXT NOT NULL,
+    etag TEXT NOT NULL,
+    owner_id TEXT,
+    version TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+);
+
+-- realtime.subscription
+CREATE TABLE realtime.subscription (
+    id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    subscription_id UUID NOT NULL,
+    entity REGCLASS NOT NULL,
+    filters USER-DEFINED[] NOT NULL DEFAULT '{}',
+    claims JSONB NOT NULL,
+    claims_role REGROLE GENERATED ALWAYS AS (realtime.to_regrole((claims ->> 'role'::text))) STORED,
+    created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+-- realtime.messages
+CREATE TABLE realtime.messages (
+    topic TEXT NOT NULL,
+    extension TEXT NOT NULL,
+    payload JSONB,
+    event TEXT,
+    private BOOLEAN DEFAULT false,
+    updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT now(),
+    inserted_at TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT now(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+);
+
+-- public.usuarios
+CREATE TABLE public.usuarios (
+    id UUID PRIMARY KEY,
+    nombre TEXT,
+    telefono TEXT,
+    fecha_evento DATE,
+    numero_sede TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    rol TEXT DEFAULT 'cliente'::text,
+    email TEXT
+);
+
+-- public.event_registrations
+CREATE TABLE public.event_registrations (
+    id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    user_id UUID NOT NULL UNIQUE DEFAULT (auth.uid()),
+    start_time TIME WITHOUT TIME ZONE NOT NULL,
+    promotion_name TEXT NOT NULL,
+    promotion_color_text TEXT NOT NULL,
+    promotion_color_picker TEXT NOT NULL,
+    phone TEXT,
+    bocaditos_dulces TEXT NOT NULL,
+    bocaditos_salados TEXT NOT NULL,
+    alumnos_list_url TEXT,
+    carne_selection TEXT NOT NULL,
+    arroz_selection TEXT NOT NULL,
+    ensalada_selection TEXT NOT NULL,
+    torta_model TEXT NOT NULL,
+    hora_loca TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    editable BOOLEAN DEFAULT false
+);
+
+-- public.modification_requests
+CREATE TABLE public.modification_requests (
+    id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    user_id UUID NOT NULL DEFAULT (auth.uid()),
+    registro_id BIGINT NOT NULL,
+    mensaje TEXT NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'pendiente'::text,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    resolved_at TIMESTAMP WITH TIME ZONE
+);
+
+-- Policies
+-- auth.users
+ALTER TABLE auth.users ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow users to select their own data" ON auth.users
+  FOR SELECT USING (id = auth.uid());
+CREATE POLICY "Allow users to update their own data" ON auth.users
+  FOR UPDATE USING (id = auth.uid());
+
+-- storage.buckets
+ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public buckets are viewable by all users" ON storage.buckets
+  FOR SELECT USING (public);
+CREATE POLICY "Owners can access their own buckets" ON storage.buckets
+  FOR ALL USING (owner_id = auth.uid());
+
+-- storage.objects
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public objects are viewable by all users" ON storage.objects
+  FOR SELECT USING ((SELECT public FROM storage.buckets WHERE id = storage.objects.bucket_id));
+CREATE POLICY "Owners can access their own objects" ON storage.objects
+  FOR ALL USING (owner_id = auth.uid());
+
+-- public.usuarios
+ALTER TABLE public.usuarios ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users can only see their own data" ON public.usuarios
+  FOR SELECT USING (id = auth.uid());
+CREATE POLICY "Users can update their own data" ON public.usuarios
+  FOR UPDATE USING (id = auth.uid());
+
+-- public.event_registrations
+ALTER TABLE public.event_registrations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users can only see their own event registrations" ON public.event_registrations
+  FOR SELECT USING (user_id = auth.uid());
+CREATE POLICY "Users can update their own event registrations" ON public.event_registrations
+  FOR UPDATE USING (user_id = auth.uid());
+
+-- public.modification_requests
+ALTER TABLE public.modification_requests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users can only see their own modification requests" ON public.modification_requests
+  FOR SELECT USING (user_id = auth.uid());
+CREATE POLICY "Users can create and update their own modification requests" ON public.modification_requests
+  FOR ALL USING (user_id = auth.uid());
+
+-- 1. Solo el admin puede actualizar el estado
+CREATE POLICY "Admin puede cambiar estado" ON public.event_registrations
+FOR UPDATE
+USING (
+  EXISTS (
+    SELECT 1 FROM public.usuarios
+    WHERE id = auth.uid() AND rol = 'admin'
+  )
+);
+
+-- 2. El cliente solo puede ver su propio registro y estado
+CREATE POLICY "Cliente puede ver su estado" ON public.event_registrations
+FOR SELECT
+USING (user_id = auth.uid());
+
+-- 3. Bloquear UPDATE para clientes (opcional, refuerza la seguridad)
+CREATE POLICY "Cliente no puede cambiar estado" ON public.event_registrations
+FOR UPDATE
+USING (false);
+
+-- Habilitar RLS si no está activo
+ALTER TABLE public.event_registrations ENABLE ROW LEVEL SECURITY;
+
+-- Functions
+CREATE OR REPLACE FUNCTION auth.uid()
+RETURNS uuid
+LANGUAGE sql STABLE
+AS $$
+  SELECT COALESCE(current_setting('request.jwt.claim.sub', true), '')::uuid;
+$$;
+
+CREATE OR REPLACE FUNCTION realtime.to_regrole(role_name TEXT)
+RETURNS regrole
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  RETURN CASE
+    WHEN role_name IS NULL THEN NULL
+    ELSE (SELECT oid FROM pg_roles WHERE rolname = role_name)::regrole
+  END;
+END;
+$$;
+
+-- Extensions
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS pgjwt;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+-- Agregar columna estado a event_registrations
+ALTER TABLE public.event_registrations
+ADD COLUMN estado TEXT DEFAULT 'pendiente';

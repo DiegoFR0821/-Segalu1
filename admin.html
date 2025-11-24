@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel de Administración • Eventos Segalu</title>
+
+    <!-- Hoja de estilos globales de tu sitio (ya existente) -->
+    <link rel="stylesheet" href="css/vendor.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+
+   
+  </head>
+  <body>
+    <!-- Barra superior -->
+    <header class="admin-header">
+      <a href="https://www.facebook.com/eventossegaluyfantasyproducciones?locale=es_LA" class="admin-header__logo" target="_blank" aria-label="Inicio administración">
+        <img src="images/Logo.svg" alt="Logo Eventos Segalu" />
+      </a>
+      <span class="admin-header__title">Panel de Administración</span>
+      <span class="admin-header__spacer"></span>
+      <button id="logoutHeader" class="admin-header__logout">Cerrar sesión</button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+      <h1>¡Bienvenido, Administrador!</h1>
+      <p>Selecciona la opción que deseas gestionar.</p>
+
+      <section class="admin-actions">
+
+        <!-- CRUD de usuarios -->
+        <div class="card">
+          <h2>Usuarios</h2>
+          <a href="usuarios.html" class="btn">Gestionar Usuarios</a>
+        </div>
+
+        <!-- Bandeja de mensajes -->
+        <div class="card">
+          <h2>Mensajes</h2>
+          <a href="mensajes.html" class="btn">Ver Mensajes</a>
+        </div>
+        <!-- Perfil -->
+        <div class="card">
+          <h2>Perfil</h2>
+          <a href="perfil.html" class="btn">Editar Perfil</a>
+        </div>
+        <!-- Descargar archivos -->
+        <div class="card">
+          <h2>Descargar Archivos</h2>
+          <button id="btnExport">Descargar Excel</button>
+        </div>
+        <div class="card">
+          <h2>Eventos</h2>
+           <button id="btnExportEventos" >Descargar Eventos</button>
+        </div>
+
+        
+      </section>
+    </main>
+
+    <!-- Scripts globales (los mismos que ya usas en el resto del sitio) -->
+    <script src="js/plugins.js"></script>
+    <script type="module" src="js/logout.js"></script>
+    <!-- Lógica específica para el panel de administración -->
+    <script type="module" src="js/admin.js"></script>
+
+
+    <!-- admin.html (al final, antes de cerrar </body>) -->
+
+<!-- SDK Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Tu inicializador -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- 1️⃣  SheetJS – genera el Excel -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<!-- 2️⃣  Script de exportación -->
+<script type="module" src="js/exportar_clientes.js"></script>
+
+<script type="module" src="js/exportar_eventos.js"></script>
+
+<!-- 3️⃣ Cualquier otro script que dependa de supabase.js -->
+<script type="module" src="js/admin.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil</title>
+  <link rel="stylesheet" href="css/perfil.css">
+  <link  rel="icon" href="images/Logo.svg" type="icon">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="/images/video/Fondo 9.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+    </video>
+    <form id="perfilForm">
+        <h1>Perfil del Usuario</h1>
+
+        <div>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre" required />
+        </div>
+
+        <div>
+            <label for="telefono">Teléfono:</label>
+            <input type="text" id="telefono" name="telefono" placeholder="987654321">
+        </div>
+
+        <div>
+            <label for="fecha_evento">Fecha de Evento:</label><br>
+            <input type="date" id="fecha_evento" name="fecha_evento" />
+        </div>
+
+        <div class="Sedes">
+            <label class="sede" for="numero_sede">Sede:</label><br>
+            <select id="numero_sede" name="numero_sede">
+                <option value="I">Sede I</option>
+                <option value="II">Sede II</option>
+            </select>
+        </div>
+        <div>
+            <button type="submit">Modificar Perfil</button>
+            <button id="logout" >Regresar</button>
+        </div>
+    </form>
+
+    <br>
+    <!-- Cargar el SDK de Supabase desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Luego tu archivo con las credenciales -->
+<script type="module" src="js/supabase.js"></script>
+
+<!-- Finalmente, la lógica del perfil -->
+<script type="module" src="js/perfil.js"></script>
+
+<script type="module" src="js/perfil.js"></script>
+</body>
+</html>
